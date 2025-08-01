@@ -1,7 +1,10 @@
 import { Button } from "@/components/ui/button";
-import { Recycle, Shield, TreePine } from "lucide-react";
+import { Recycle, Shield, TreePine, LogIn } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const Navigation = () => {
+  const navigate = useNavigate();
+  
   return (
     <nav className="bg-background/95 backdrop-blur-sm border-b border-border sticky top-0 z-50">
       <div className="container mx-auto px-4 py-4">
@@ -29,10 +32,11 @@ const Navigation = () => {
           </div>
           
           <div className="flex items-center space-x-3">
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" onClick={() => navigate('/login')} className="gap-2">
+              <LogIn className="w-4 h-4" />
               Login
             </Button>
-            <Button variant="hero" size="sm">
+            <Button variant="hero" size="sm" onClick={() => navigate('/login')}>
               Get Started
             </Button>
           </div>
